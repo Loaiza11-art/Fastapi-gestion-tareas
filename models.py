@@ -1,6 +1,6 @@
 from datetime import date
 from pydantic import BaseModel, EmailStr, Field
-from typing import Optional
+from typing import List, Optional
 
 # --- ESQUEMAS PARA USUARIO ---
 class UsuarioCreate(BaseModel):
