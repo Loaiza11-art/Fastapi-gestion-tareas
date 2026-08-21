@@ -1,33 +1,47 @@
-from pydantic import BaseModel
+from datetime import date
+from pydantic import BaseModel, EmailStr, Field
 from typing import Optional
 
 # --- ESQUEMAS PARA USUARIO ---
 class UsuarioCreate(BaseModel):
-    nombre: str
-    email: str
+    nombre: str = Field(..., min_length=3, max_length=50)
+    correo: EmailStr
 
 class UsuarioResponse(UsuarioCreate):
     id: int
 
 
 # --- ESQUEMAS PARA TAREA ---
-class TareaCreate(BaseModel):
-    titulo: str
+class CrearTarea(BaseModel):
+    nombre: str = Field(..., min_length=1)
     descripcion: Optional[str] = None
-    usuario_id: int  # Para asociar con un usuario existente
+    estado: str = "Pendiente"
+    porcentaje_avance: float = Field(0.0, ge=0, le=100)
+    fecha_inicio: date
+    fecha_final: date
+    usuario_id: int
 
-class TareaResponse(TareaCreate):
+class RespuestaTareas(CrearTarea):
     id: int
 
+    class Config:
+        from_attributes = True
 
 # --- ESQUEMAS PARA ACTIVIDAD ---
 class ActividadCreate(BaseModel):
-    descripcion: str
-
-class ActividadStatusUpdate(BaseModel):
-    completada: bool
+    nombre: str = Field(..., min_length=1)
+    descripcion: Optional[str] = None
+    estado: str = "Pendiente"
+    fecha: date
+    completada: bool = False
 
 class ActividadResponse(ActividadCreate):
     id: int
     tarea_id: int
-    completada: bool
+
+    class Config:
+        from_attributes = True
+
+# --- RESPUESTA INTEGRADA ---
+class UsuarioConTareasResponse(UsuarioResponse):
+    tareas: List[TareaResponse] = []
