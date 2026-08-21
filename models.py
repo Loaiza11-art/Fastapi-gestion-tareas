@@ -12,7 +12,7 @@ class UsuarioResponse(UsuarioCreate):
 
 
 # --- ESQUEMAS PARA TAREA ---
-class CrearTarea(BaseModel):
+class TareaCreate(BaseModel):
     nombre: str = Field(..., min_length=1)
     descripcion: Optional[str] = None
     estado: str = "Pendiente"
@@ -21,7 +21,7 @@ class CrearTarea(BaseModel):
     fecha_final: date
     usuario_id: int
 
-class RespuestaTareas(CrearTarea):
+class TareaResponse(TareaCreate):
     id: int
 
     class Config:
