@@ -1,0 +1,3 @@
+#Se ignora el archivo .env que contiene variables de entorno sensibles
+.env/
+.venv/
